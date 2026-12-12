@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %} Diary Practice {% endblock title%}
+
+{% block content %}
+
+<h1>Practica de formulario!</h1>
+
+<div class="form-container">
+    <form method="POST">
+        {% csrf_token %}
+        {{form.as_p}}   
+        <button type='submit' >Submit</button>
+    </form>
+</div>
+
+<div class="register-list">
+    {% if registros %}
+    <p>Aqui van los datos obtenidos</p>
+    <ul>
+        {% for registro in registros %}
+            <li>{{registro.nombre}}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No hay Registros :c</p>
+    {% endif %}
+</div>
+
+{% endblock content %}
